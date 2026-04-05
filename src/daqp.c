@@ -89,7 +89,8 @@ void warmstart_workspace(DAQPWorkspace* work, int* WS, const int n_active){
     // TODO, will probably be error with equality constraints here... 
     // (Make sure reorder always adds inequality constraints...)
     reset_daqp_workspace(work); // Reset workspace
-    for(int i = 0; i<n_active; i++){
+    int i;
+    for (i = 0; i<n_active; i++){
         if(work->sing_ind!=EMPTY_IND){
             add_constraint(work,WS[i],1.0); 
         }else{ //Make sure that the unadded constraints are inactive in sense

@@ -28,7 +28,8 @@ int update_ldp(const int mask, DAQPWorkspace *work){
     if(mask&UPDATE_Rinv||mask&UPDATE_M||mask&UPDATE_v||mask&UPDATE_d){
 #ifndef DAQP_ASSUME_VALID
         // Check for trivial infeasibility
-        for(int i =0;i<N_CONSTR;i++){
+        int i;
+    for (i =0;i<N_CONSTR;i++){
             if((work->qp->bupper[i] - work->qp->blower[i])< -work->settings->primal_tol){
                 if(IS_IMMUTABLE(i))
                     continue;
@@ -43,15 +44,18 @@ int update_ldp(const int mask, DAQPWorkspace *work){
     /** Update constraint sense **/
     if(mask&UPDATE_sense){
         if(work->qp->sense == NULL) // Assume all constraints are "normal" inequality constraints
-            for(int i=0;i<N_CONSTR;i++) work->sense[i] = 0;
+            int i;
+    for (i =0;i<N_CONSTR;i++) work->sense[i] = 0;
         else
-            for(int i=0;i<N_CONSTR;i++) work->sense[i] = work->qp->sense[i];
+            int i;
+    for (i =0;i<N_CONSTR;i++) work->sense[i] = work->qp->sense[i];
     }
 
 #ifdef SOFT_WEIGHTS
     // TODO: Use mask or something to avoid scaling something more times... 
     if(work->d_ls != NULL && work->scaling !=NULL){
-        for(int i=0;i<N_CONSTR; i++){
+        int i;
+    for (i =0;i<N_CONSTR; i++){
             work->d_ls[i]*=work->scaling[i];
             work->d_us[i]*=work->scaling[i];
             work->rho_ls[i]/=SQUARE(work->scaling[i]);

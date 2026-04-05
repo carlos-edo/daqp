@@ -77,7 +77,8 @@ void write_daqp_workspace_h(FILE *f, DAQPWorkspace* work){
     const int m = work->m;
     const int ms = work->ms;
     int ntot = n;
-    for(int i = 0; i < m ; i++) 
+    int i;
+    for (i = 0; i < m ; i++) 
         if(work->sense[i] & SOFT) ntot++;
 
     // Refdefine NX, N_CONSTR and N_SIMPLE to static
@@ -120,7 +121,8 @@ void write_daqp_workspace_src(FILE* f, DAQPWorkspace* work){
     int m = work->m;
     int ms = work->ms;
     int ntot = n;
-    for(int i = 0; i < m ; i++) 
+    int i;
+    for (i = 0; i < m ; i++) 
         if(work->sense[i] & SOFT) ntot++;
 
     fprintf(f, "// Workspace\n");
@@ -240,7 +242,8 @@ void write_float_array(FILE *f, c_float* a, const int N, const char *name){
     else{
 
         fprintf(f, "c_float %s[%d] = {\n", name, N);
-        for(int i = 0; i < N; i++)
+        int i;
+    for (i = 0; i < N; i++)
             fprintf(f, "(c_float)%.20f,\n", a[i]);
         fprintf(f, "};\n");
     }
@@ -251,7 +254,8 @@ void write_int_array(FILE *f, int* a, const int N, const char *name){
         fprintf(f, "int %s[%d];\n", name, N);
     else{
         fprintf(f, "int %s[%d] = {\n", name, N);
-        for(int i = 0; i < N; i++)
+        int i;
+    for (i = 0; i < N; i++)
             fprintf(f, "(int)%i,\n", a[i]);
         fprintf(f, "};\n");
     }

@@ -76,7 +76,8 @@ int setup_daqp(DAQPProblem* qp, DAQPWorkspace *work, c_float* setup_time){
 
     //
     int ns = 0;
-    for(int i = 0; i < qp->m ; i++)
+    int i;
+    for (i = 0; i < qp->m ; i++)
         if(qp->sense[i] & SOFT) ns++;
     // Setup workspace
     allocate_daqp_settings(work);
@@ -151,7 +152,8 @@ int setup_daqp_ldp(DAQPWorkspace *work, DAQPProblem *qp){
     work->d_us = malloc(qp->m*sizeof(c_float));
     work->rho_ls= malloc(qp->m*sizeof(c_float));
     work->rho_us= malloc(qp->m*sizeof(c_float));
-    for(int i = 0; i< qp->m; i++){
+    int i;
+    for (i = 0; i< qp->m; i++){
         work->d_ls[i] = 0;
         work->d_us[i] = 0;
         work->rho_ls[i] = DEFAULT_RHO_SOFT;
